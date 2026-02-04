@@ -1,0 +1,7 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#F0F8E8"/>
+  <circle cx="200" cy="150" r="80" fill="#8FBC8F" opacity="0.3"/>
+  <rect x="170" y="120" width="60" height="60" fill="#6B8E23" rx="5"/>
+  <circle cx="200" cy="150" r="20" fill="#556B2F"/>
+  <text x="200" y="250" text-anchor="middle" fill="#3A5A3A" font-family="serif" font-size="18">Kyoto Matcha</text>
+</svg>

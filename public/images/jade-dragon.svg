@@ -1,0 +1,6 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#E8F5E8"/>
+  <circle cx="200" cy="150" r="80" fill="#7A9B7A" opacity="0.3"/>
+  <path d="M160 120 Q200 100, 240 120 Q250 150, 240 180 Q200 200, 160 180 Q150 150, 160 120" fill="#5A7A5A"/>
+  <text x="200" y="250" text-anchor="middle" fill="#3A5A3A" font-family="serif" font-size="18">Jade Dragon Green</text>
+</svg>

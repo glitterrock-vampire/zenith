@@ -1,0 +1,16 @@
+{
+  "name": "Zenith Teas",
+  "short_name": "Zenith Teas",
+  "description": "Premium teas from around the world",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFCFA",
+  "theme_color": "#5A7A5A",
+  "icons": [
+    {
+      "src": "/images/hero-banner.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

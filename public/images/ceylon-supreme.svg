@@ -1,0 +1,7 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#FFF8DC"/>
+  <circle cx="200" cy="150" r="80" fill="#FFA500" opacity="0.3"/>
+  <path d="M170 120 Q200 110, 230 120 L240 180 Q200 190, 160 180 Z" fill="#FF8C00"/>
+  <circle cx="200" cy="150" r="15" fill="#FFD700"/>
+  <text x="200" y="250" text-anchor="middle" fill="#8B4513" font-family="serif" font-size="18">Ceylon Supreme</text>
+</svg>

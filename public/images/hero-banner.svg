@@ -1,0 +1,29 @@
+<svg width="1200" height="400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="teaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8F0E8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FAFCFA;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#teaGradient)"/>
+  
+  <!-- Tea leaves decoration -->
+  <path d="M100 100 Q120 80, 140 100 Q130 120, 100 100" fill="#7A9B7A" opacity="0.3"/>
+  <path d="M150 120 Q170 100, 190 120 Q180 140, 150 120" fill="#5A7A5A" opacity="0.3"/>
+  <path d="M1010 280 Q1030 260, 1050 280 Q1040 300, 1010 280" fill="#7A9B7A" opacity="0.3"/>
+  <path d="M1060 300 Q1080 280, 1100 300 Q1090 320, 1060 300" fill="#5A7A5A" opacity="0.3"/>
+  
+  <!-- Central tea cup -->
+  <ellipse cx="600" cy="250" rx="80" ry="20" fill="#D5E5D5"/>
+  <path d="M520 250 Q520 200, 600 200 Q680 200, 680 250 Z" fill="#E8F0E8"/>
+  <path d="M680 230 Q720 230, 720 250 Q720 270, 680 270" fill="#E8F0E8"/>
+  
+  <!-- Steam -->
+  <path d="M580 180 Q570 160, 580 140" stroke="#7A9B7A" stroke-width="2" fill="none" opacity="0.5"/>
+  <path d="M600 180 Q590 160, 600 140" stroke="#7A9B7A" stroke-width="2" fill="none" opacity="0.5"/>
+  <path d="M620 180 Q610 160, 620 140" stroke="#7A9B7A" stroke-width="2" fill="none" opacity="0.5"/>
+  
+  <!-- Text -->
+  <text x="600" y="120" text-anchor="middle" fill="#3A5A3A" font-family="serif" font-size="48" font-weight="300">Zenith Teas</text>
+  <text x="600" y="160" text-anchor="middle" fill="#6A8A6A" font-family="serif" font-size="20" font-style="italic">Premium Teas from Around the World</text>
+</svg>
