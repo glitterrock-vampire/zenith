@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 
 const originFlags = {
@@ -23,10 +22,7 @@ const defaultImages = {
 
 export default function TeaCard({ tea, index, onClick }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.05 }}
+    <div
       className="group cursor-pointer"
       onClick={onClick}
     >
@@ -34,7 +30,7 @@ export default function TeaCard({ tea, index, onClick }) {
         <img 
           src={tea.image_url || defaultImages[tea.type] || defaultImages.Green}
           alt={tea.name}
-          className="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-700"
+          className="w-full h-72 object-cover "
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#3A5A3A]/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         
@@ -58,6 +54,6 @@ export default function TeaCard({ tea, index, onClick }) {
         <p className="text-[#6A8A6A] text-sm line-clamp-1 mb-2">{tea.flavor_notes}</p>
         <p className="text-[#5A7A5A] font-medium">JMD ${tea.price?.toLocaleString()}</p>
       </div>
-    </motion.div>
+    </div>
   );
 }

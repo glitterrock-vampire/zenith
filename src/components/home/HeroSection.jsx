@@ -1,49 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import React from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { ArrowRight, ArrowDown } from 'lucide-react';
-import TeaLeafIcon from '@/components/shared/TeaLeafIcon';
 import EnsoCircle from '@/components/shared/EnsoCircle';
 
-const origins = ['Japan', 'China', 'India', 'Sri Lanka', 'Taiwan', 'Morocco', 'Kenya'];
-const teaTypes = ['Matcha', 'Sencha', 'Pu-erh', 'Oolong', 'Darjeeling', 'Gyokuro'];
-
 export default function HeroSection() {
-  const [currentOrigin, setCurrentOrigin] = useState(0);
-  const [currentTea, setCurrentTea] = useState(0);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 500], [0, 150]);
-  const y2 = useTransform(scrollY, [0, 500], [0, -100]);
   const opacity = useTransform(scrollY, [0, 300], [1, 0]);
   const scale = useTransform(scrollY, [0, 300], [1, 0.95]);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentOrigin((prev) => (prev + 1) % origins.length);
-    }, 2000);
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTea((prev) => (prev + 1) % teaTypes.length);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      setMousePosition({
-        x: (e.clientX / window.innerWidth - 0.5) * 20,
-        y: (e.clientY / window.innerHeight - 0.5) * 20,
-      });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
 
   return (
     <motion.section 
@@ -63,25 +29,20 @@ export default function HeroSection() {
 
       {/* Floating elements with parallax */}
       <motion.div 
-        style={{ y: y1, x: mousePosition.x * 0.5, rotate: mousePosition.x * 0.1 }}
+        style={{ y: y1 }}
         className="absolute top-20 right-[15%] text-[#5A7A5A]/10"
       >
         <EnsoCircle className="w-[400px] h-[400px]" strokeWidth={0.5} />
       </motion.div>
 
-      <motion.div 
-        style={{ y: y2, x: mousePosition.x * -0.3 }}
-        className="absolute bottom-40 left-[10%] text-[#5A7A5A]/10"
-      >
-        <TeaLeafIcon className="w-[300px] h-[300px]" strokeWidth={0.3} />
-      </motion.div>
+
 
       {/* Main content */}
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-8 items-center min-h-screen py-32">
+      <div className="container mx-auto w-full min-w-0 px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-screen py-16 lg:py-32">
           
           {/* Left column - Typography */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -125,20 +86,7 @@ export default function HeroSection() {
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.8, delay: 0.3 }}
                 >
-                  <span className="relative inline-block overflow-hidden h-[1em]">
-                    <AnimatePresence mode="wait">
-                      <motion.span
-                        key={currentOrigin}
-                        initial={{ y: '100%' }}
-                        animate={{ y: 0 }}
-                        exit={{ y: '-100%' }}
-                        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                        className="inline-block text-[#5A7A5A]"
-                      >
-                        {origins[currentOrigin]}
-                      </motion.span>
-                    </AnimatePresence>
-                  </span>
+                  <span className="text-[#5A7A5A]">Leaf</span>
                 </motion.span>
 
                 <motion.span 
@@ -160,20 +108,7 @@ export default function HeroSection() {
               >
                 <span className="text-sm text-[#9CB89C] tracking-wider">NOW SERVING</span>
                 <span className="h-px flex-1 bg-[#D5E5D5] max-w-[100px]" />
-                <div className="relative h-6 overflow-hidden">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={currentTea}
-                      initial={{ y: 24 }}
-                      animate={{ y: 0 }}
-                      exit={{ y: -24 }}
-                      transition={{ duration: 0.4 }}
-                      className="block text-[#5A7A5A] font-medium tracking-wide"
-                    >
-                      {teaTypes[currentTea]}
-                    </motion.span>
-                  </AnimatePresence>
-                </div>
+                <span className="text-[#5A7A5A] font-medium tracking-wide">Green · Black · Oolong</span>
               </motion.div>
 
               {/* CTA */}
@@ -218,69 +153,24 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right column - Visual */}
-          <motion.div 
-            className="lg:col-span-5 relative"
-            style={{ y: y2 }}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="relative"
-              style={{ 
-                transform: `translate(${mousePosition.x * 0.2}px, ${mousePosition.y * 0.2}px)` 
-              }}
-            >
-              {/* Main image with brutalist frame */}
-              <div className="relative">
-                <div className="absolute -inset-4 border border-[#D5E5D5]" />
-                <div className="absolute -inset-8 border border-[#E8F0E8]" />
-                
-                <motion.div 
-                  className="relative overflow-hidden bg-[#E8F0E8]"
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <img 
-                    src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&h=750&fit=crop"
-                    alt="Japanese tea ceremony"
-                    className="w-full h-[500px] lg:h-[600px] object-cover mix-blend-multiply"
-                  />
-                  
-                  {/* Overlay data */}
-                  <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#3A5A3A]/90 to-transparent">
-                    <div className="flex justify-between items-end text-white">
-                      <div>
-                        <p className="text-xs tracking-wider opacity-60 mb-1">ORIGIN</p>
-                        <p className="text-lg">Kingston, Jamaica</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-xs tracking-wider opacity-60 mb-1">SOURCING</p>
-                        <p className="text-lg">7 Countries</p>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
-
-              {/* Floating stats */}
-              <motion.div 
-                className="absolute -right-8 top-1/4 bg-white border border-[#E8F0E8] p-4 shadow-lg"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.2 }}
-              >
-                <p className="text-3xl font-light text-[#3A5A3A]">50+</p>
-                <p className="text-xs text-[#7A9B7A] tracking-wider">VARIETIES</p>
-              </motion.div>
-            </motion.div>
-          </motion.div>
+          {/* Tea photograph */}
+          <div className="min-w-0 lg:col-span-5 relative">
+            <div className="absolute -inset-4 border border-[#D5E5D5]" />
+            <div className="absolute -inset-8 border border-[#E8F0E8]" />
+            <div className="relative overflow-hidden bg-[#E8F0E8]">
+              <img
+                src="/images/tea-hero.jpg"
+                alt="Glass cup of tea beside a ceramic teapot on a wooden tray"
+                className="block w-full h-auto lg:h-[600px] lg:object-cover"
+                fetchPriority="high"
+              />
+            </div>
+          </div>
         </div>
 
         {/* Scroll indicator */}
         <motion.div 
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2"
           style={{ opacity }}
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}

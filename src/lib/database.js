@@ -11,7 +11,7 @@ let mockDatabase = {
       description: "A delicate green tea with subtle floral notes",
       flavor_notes: "Floral, grassy, smooth",
       price: 1200,
-      image_url: "/images/jade-dragon.svg",
+      image_url: "/images/jade-dragon.jpg",
       featured: 1,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString()
@@ -24,7 +24,7 @@ let mockDatabase = {
       description: "Premium ceremonial grade matcha from Uji",
       flavor_notes: "Umami, vegetal, creamy",
       price: 2500,
-      image_url: "/images/kyoto-matcha.svg",
+      image_url: "/images/kyoto-matcha.jpg",
       featured: 1,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString()
@@ -37,7 +37,7 @@ let mockDatabase = {
       description: "Strong, robust black tea perfect for mornings",
       flavor_notes: "Malty, brisk, full-bodied",
       price: 800,
-      image_url: "/images/assam-breakfast.svg",
+      image_url: "/images/assam-breakfast.jpg",
       featured: 0,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString()
@@ -50,7 +50,7 @@ let mockDatabase = {
       description: "Bright and citrusy high-grown Ceylon tea",
       flavor_notes: "Citrus, bright, crisp",
       price: 950,
-      image_url: "/images/ceylon-supreme.svg",
+      image_url: "/images/ceylon-supreme.jpg",
       featured: 0,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString()
@@ -63,7 +63,7 @@ let mockDatabase = {
       description: "Lightly oxidized oolong with buttery notes",
       flavor_notes: "Buttery, floral, smooth",
       price: 1800,
-      image_url: "/images/jade-oolong.svg",
+      image_url: "/images/jade-oolong.jpg",
       featured: 1,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString()

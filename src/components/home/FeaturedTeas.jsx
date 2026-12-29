@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
@@ -68,7 +68,7 @@ export default function FeaturedTeas({ teas }) {
         {/* Tea grid */}
         <div className="grid md:grid-cols-3 gap-1">
           {featured.map((tea, index) => (
-            <TeaCard key={tea.id} tea={tea} index={index} isInView={isInView} />
+            <TeaCard key={tea.id} tea={tea} index={index} />
           ))}
         </div>
       </div>
@@ -76,22 +76,9 @@ export default function FeaturedTeas({ teas }) {
   );
 }
 
-function TeaCard({ tea, index, isInView }) {
-  const cardRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start end", "end start"]
-  });
-  
-  const y = useTransform(scrollYProgress, [0, 1], [50, -50]);
-
+function TeaCard({ tea, index }) {
   return (
-    <motion.div
-      ref={cardRef}
-      initial={{ opacity: 0, y: 60 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, delay: index * 0.15 }}
-    >
+    <div>
       <Link to={createPageUrl(`Collection?tea=${tea.id}`)}>
         <motion.div 
           className="group relative bg-[#FAFCFA] overflow-hidden"
@@ -103,16 +90,12 @@ function TeaCard({ tea, index, isInView }) {
           </span>
 
           {/* Image */}
-          <motion.div 
-            className="relative h-[400px] md:h-[500px] overflow-hidden"
-            style={{ y }}
-          >
-            <motion.img 
+          <div className="relative h-[400px] md:h-[500px] overflow-hidden">
+            <img 
               src={tea.image_url || `https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&h=600&fit=crop`}
               alt={tea.name}
               className="w-full h-full object-cover"
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.6 }}
+              loading="lazy"
             />
             
             {/* Overlay on hover */}
@@ -127,7 +110,7 @@ function TeaCard({ tea, index, isInView }) {
             >
               <ArrowUpRight className="w-5 h-5 text-[#3A5A3A]" />
             </motion.div>
-          </motion.div>
+          </div>
 
           {/* Info */}
           <div className="p-6 border-t border-[#E8F0E8]">
@@ -160,6 +143,6 @@ function TeaCard({ tea, index, isInView }) {
           </div>
         </motion.div>
       </Link>
-    </motion.div>
+    </div>
   );
 }
